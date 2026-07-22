@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../services/supabase";
 
-function ProjectList() {
+function ProjectList({ setSelectedProject }) {
   const [projects, setProjects] = useState([]);
 
   useEffect(() => {
@@ -22,6 +22,12 @@ function ProjectList() {
   }
 
   async function deleteProject(id) {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this project?"
+    );
+
+    if (!confirmDelete) return;
+
     const { error } = await supabase
       .from("projects")
       .delete()
@@ -37,59 +43,77 @@ function ProjectList() {
   }
 
   return (
-    <div className="mt-12">
-      <h2 className="text-3xl font-bold text-cyan-400 mb-6">
+    <div className="max-w-6xl mx-auto mt-14">
+
+      <h2 className="text-4xl font-bold text-center text-pink-400 mb-10">
         All Projects
       </h2>
 
       {projects.length === 0 ? (
-        <p className="text-gray-400">No projects found.</p>
+        <p className="text-center text-gray-300">
+          No Projects Found
+        </p>
       ) : (
-        projects.map((project) => (
-          <div
-            key={project.id}
-            className="bg-slate-800 p-6 rounded-xl mb-5 shadow-lg"
-          >
-            <h3 className="text-2xl font-bold text-white">
-              {project.title}
-            </h3>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <p className="text-slate-300 mt-2">
-              {project.description}
-            </p>
+          {projects.map((project) => (
+            <div
+              key={project.id}
+              className="bg-white/10 backdrop-blur-xl border border-pink-400/20 rounded-3xl p-6 shadow-xl"
+            >
 
-            <p className="text-cyan-400 mt-2">
-              <strong>Tech Stack:</strong> {project.tech_stack}
-            </p>
+              <h3 className="text-2xl font-bold text-pink-300">
+                {project.title}
+              </h3>
 
-            <div className="flex gap-4 mt-4">
-              <a
-                href={project.github_link}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-lg"
-              >
-                GitHub
-              </a>
+              <p className="text-gray-300 mt-3">
+                {project.description}
+              </p>
 
-              <a
-                href={project.demo_link}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-green-500 hover:bg-green-600 px-4 py-2 rounded-lg"
-              >
-                Live Demo
-              </a>
+              <p className="text-purple-300 mt-3">
+                <strong>Tech Stack:</strong> {project.tech_stack}
+              </p>
 
-              <button
-                onClick={() => deleteProject(project.id)}
-                className="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg"
-              >
-                Delete
-              </button>
+              <div className="flex flex-wrap gap-3 mt-6">
+
+                <a
+                  href={project.github_link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-gradient-to-r from-pink-500 to-purple-500 px-4 py-2 rounded-full"
+                >
+                  GitHub
+                </a>
+
+                <a
+                  href={project.demo_link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="border border-pink-400 px-4 py-2 rounded-full hover:bg-pink-500 transition"
+                >
+                  Live Demo
+                </a>
+
+                <button
+                  onClick={() => setSelectedProject(project)}
+                  className="bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded-full font-semibold"
+                >
+                  Edit
+                </button>
+
+                <button
+                  onClick={() => deleteProject(project.id)}
+                  className="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-full font-semibold"
+                >
+                  Delete
+                </button>
+
+              </div>
+
             </div>
-          </div>
-        ))
+          ))}
+
+        </div>
       )}
     </div>
   );
