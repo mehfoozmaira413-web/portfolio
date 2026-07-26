@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+html {
+  scroll-behavior: smooth; /* Navbar links smooth scroll honge */
+}
+
+body {
+  background-color: #020617; /* slate-950 */
+  font-family: 'Inter', sans-serif;
+}
+
+.font-greatvibes {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Scrollbar ko bhi pink bana dete hain */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #ec4899, #8b5cf6);
+  border-radius: 10px;
+}
