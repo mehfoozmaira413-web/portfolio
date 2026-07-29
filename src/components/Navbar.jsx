@@ -110,17 +110,7 @@ function Navbar({ activeSection }) {
 
             {loading ? null : (
               <>
-                {!user ? (
-                  <Link to="/login">
-                    <motion.button 
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="bg-gradient-to-r from-purple-500 to-fuchsia-500 px-6 py-2 rounded-full font-semibold shadow-lg hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] text-white"
-                    >
-                      Admin Login
-                    </motion.button>
-                  </Link>
-                ) : (
+                {user && (
                   <button 
                     onClick={handleLogout}
                     className="bg-red-500/80 hover:bg-red-500 px-6 py-2 rounded-full font-semibold shadow-lg text-white"
@@ -147,7 +137,7 @@ function Navbar({ activeSection }) {
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-slate-900/95 backdrop-blur-xl px-6 pb-6 flex flex-col gap-4 text-gray-200 font-medium border-t border-white/10"
+          className="md:hidden bg-slate-900/95 backdrop-blur-xl px-6 pb-6 flex-col gap-4 text-gray-200 font-medium border-t border-white/10"
         >
           {allLinks.map((link) => (
             link.href.startsWith("#") ? (
@@ -182,11 +172,7 @@ function Navbar({ activeSection }) {
             
             {loading ? null : (
               <>
-                {!user ? (
-                  <Link to="/login" onClick={() => setIsOpen(false)}>
-                    <button className="bg-gradient-to-r from-purple-500 to-fuchsia-500 px-6 py-3 rounded-full font-semibold text-white w-full">Admin Login</button>
-                  </Link>
-                ) : (
+                {user && (
                   <button onClick={handleLogout} className="bg-red-500/80 px-6 py-3 rounded-full font-semibold text-white w-full">Logout</button>
                 )}
               </>
