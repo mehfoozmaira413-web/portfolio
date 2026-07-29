@@ -137,7 +137,7 @@ function Navbar({ activeSection }) {
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-slate-900/95 backdrop-blur-xl px-6 pb-6 flex-col gap-4 text-gray-200 font-medium border-t border-white/10"
+          className="md:hidden bg-slate-900/95 backdrop-blur-xl px-6 pb-6 flex flex-col gap-4 text-gray-200 font-medium border-t border-white/10"
         >
           {allLinks.map((link) => (
             link.href.startsWith("#") ? (
