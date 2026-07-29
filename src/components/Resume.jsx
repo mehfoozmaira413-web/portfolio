@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import resumePDF from "../assets/Maira_Mehfooz_Resume.pdf";
+// import hata di kyunke file ab public me hai
 
 const Resume = () => {
   return (
@@ -28,10 +28,10 @@ const Resume = () => {
           <div className="text-7xl mb-6">📄</div>
           <h3 className="text-2xl font-bold mb-2">Maira_Mehfooz_Resume.pdf</h3>
           <p className="text-gray-400 mb-8">Download or View Online</p>
-          
+
           <div className="flex gap-4 justify-center flex-wrap">
             <motion.a
-              href={resumePDF}
+              href="/Maira_Mehfooz_Resume.pdf" // <-- yahan change
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
@@ -41,7 +41,7 @@ const Resume = () => {
             </motion.a>
 
             <motion.a
-              href={resumePDF}
+              href="/Maira_Mehfooz_Resume.pdf" // <-- yahan bhi change
               download="Maira_Mehfooz_Resume.pdf"
               whileHover={{ scale: 1.05 }}
               className="bg-gradient-to-r from-pink-500 to-purple-500 px-8 py-4 rounded-full font-semibold text-white shadow-[0_0_20px_rgba(236,72,153,0.5)]"
