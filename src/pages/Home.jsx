@@ -67,7 +67,7 @@ function Home() {
         <Contact />
       </motion.section>
 
-      <Footer />
+    
     </div>
   );
 }

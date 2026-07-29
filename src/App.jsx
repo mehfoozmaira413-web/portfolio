@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
+import { Routes, Route, useLocation } from "react-router-dom"; // useLocation add kiya
 import { motion } from "framer-motion";
-import { Routes, Route } from "react-router-dom"; // <-- ye naya import
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -10,9 +10,12 @@ import Projects from "./components/Projects";
 import Resume from "./components/Resume";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import Dashboard from "./pages/Dashboard"; // <-- Dashboard import kiya
 
-// Ye tumhara main portfolio wala page hai
+import Dashboard from "./pages/Dashboard"; 
+import LoginPage from "./pages/LoginPage"; 
+import AdminPanel from "./pages/AdminPanel"; 
+import ProtectedRoute from "./components/ProtectedRoute"; 
+
 function HomePage({ activeSection }) {
   const fadeIn = {
     hidden: { opacity: 0, y: 60 },
@@ -37,25 +40,21 @@ function HomePage({ activeSection }) {
         <Projects />
       </motion.section>
 
-      <motion.section id="resume" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeIn} className="pt-24">
-        <Resume />
-      </motion.section>
-
       <motion.section id="contact" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeIn} className="pt-24">
         <Contact />
       </motion.section>
       
-      <Footer />
+    
     </>
   )
 }
 
 function App() {
   const [activeSection, setActiveSection] = useState("home");
+  const location = useLocation(); // check karenge hum kis page pe hain
 
   useEffect(() => {
-    const sections = ["home", "about", "skills", "projects", "resume", "contact"];
-    
+    const sections = ["home", "about", "skills", "projects", "contact"]; // resume hata diya
     const handleScroll = () => {
       const scrollPos = window.scrollY + 150;
       for (const section of sections) {
@@ -66,22 +65,38 @@ function App() {
         }
       }
     };
-
     window.addEventListener("scroll", handleScroll);
     handleScroll(); 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Agar /resume, /dashboard, /login pe hain to Footer mat dikhao
+  const showFooter = location.pathname === "/";
+
   return (
-    <div className="bg-slate-950 text-white">
+    <div className="bg-slate-950 text-white min-h-screen">
       <Navbar activeSection={activeSection} />
 
-      {/* YAHAN ROUTER LAG GAYA */}
-      <Routes>
-        <Route path="/" element={<HomePage activeSection={activeSection} />} /> 
-        <Route path="/dashboard" element={<Dashboard />} /> 
-      </Routes>
+      <main className="pt-20"> 
+        <Routes>
+          <Route path="/" element={<HomePage activeSection={activeSection} />} /> 
+          <Route path="/resume" element={<Resume />} /> {/* Sirf Resume component */}
+          <Route path="/login" element={<LoginPage />} />
 
+          <Route 
+            path="/dashboard" 
+            element={<ProtectedRoute><Dashboard /></ProtectedRoute>} 
+          />
+          <Route 
+            path="/admin" 
+            element={<ProtectedRoute><AdminPanel /></ProtectedRoute>} 
+          />
+
+          <Route path="*" element={<HomePage activeSection={activeSection} />} />
+        </Routes>
+      </main>
+
+      {showFooter && <Footer />} {/* Footer sirf home pe */}
     </div>
   );
 }
