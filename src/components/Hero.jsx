@@ -38,12 +38,12 @@ const Hero = () => {
         <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-blue-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
       </div>
 
-      <div className="text-center z-10 max-w-4xl mx-auto">
+      <div className="text-center z-10 max-w-6xl mx-auto">
         <p className="text-pink-400 text-lg mb-4 tracking-widest drop-shadow-md">
           HELLO, I'M
         </p>
 
-        <h1 className="text-5xl md:text-7xl lg:text-9xl font-bold bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_40px_rgba(236,72,153,0.5)] mb-6">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold whitespace-nowrap bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_40px_rgba(236,72,153,0.5)] mb-6">
           Maira Mehfooz
         </h1>
 
