@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import girlImg from "../assets/images/girl-developer.png"
+import girlImg from "../assets/images/girl-developer.png";
 
 const About = () => {
   return (
@@ -38,23 +38,20 @@ const About = () => {
           </h2>
           
           <p className="text-gray-100 text-lg leading-relaxed font-inter mb-4">
-            Hello! I am <span className="font-semibold text-pink-400">Maira Mehfooz</span>, a passionate Frontend React Developer.
+            Hello! I am <span className="font-semibold text-pink-400">Maira Mehfooz</span>, a <span className="font-semibold text-purple-300">Full Stack Web Developer & React Designer</span>.
           </p>
 
           <p className="text-gray-200 text-base leading-relaxed font-inter mb-4">
-            Currently, I am a student of <span className="font-semibold text-purple-400">BS Computer Science</span> at 
-            <span className="font-semibold text-purple-400"> Haripur University</span>. I am in my 
-            <span className="font-semibold text-pink-400"> 5th semester</span> and I am learning new technologies every day.
+            I am a <span className="font-semibold text-purple-400">5th-semester BS Computer Science</span> student at 
+            <span className="font-semibold text-purple-400"> Haripur University</span>, where I spend my time building practical web applications and strengthening my core CS fundamentals.
           </p>
 
           <p className="text-gray-200 text-base leading-relaxed font-inter mb-4">
-            I love creating beautiful, responsive, and user-friendly websites using React, Tailwind CSS, and modern tools. 
-            My goal is to turn creative ideas into real, modern web experiences that people love to use.
+            I enjoy taking an idea from rough UI layout to a working product—crafting clean, responsive interfaces with <span className="font-semibold text-pink-300">React</span> and <span className="font-semibold text-pink-300">Tailwind CSS</span>, and wiring up backends and databases with <span className="font-semibold text-purple-300">Python</span>, <span className="font-semibold text-purple-300">Flask</span>, <span className="font-semibold text-purple-300">Node.js</span>, <span className="font-semibold text-purple-300">MongoDB</span>, and <span className="font-semibold text-purple-300">Supabase</span>.
           </p>
 
           <p className="text-gray-200 text-base leading-relaxed font-inter mb-6">
-            I am a quick learner, problem solver, and I enjoy working on real-world projects. 
-            I am always open to new opportunities and collaborations.
+            I also build <span className="font-semibold text-pink-400">AI-powered web apps</span> by integrating modern AI models into real-world tools—whether it is an analytics dashboard, an intelligent web platform, or a custom API, I focus on making things fast, clear, and genuinely useful.
           </p>
 
           {/* Skills tags */}
@@ -62,6 +59,12 @@ const About = () => {
             <span className="px-4 py-2 bg-purple-500/20 backdrop-blur-sm border border-purple-400/30 text-purple-300 rounded-full text-sm font-inter hover:scale-105 transition">React</span>
             <span className="px-4 py-2 bg-pink-500/20 backdrop-blur-sm border border-pink-400/30 text-pink-300 rounded-full text-sm font-inter hover:scale-105 transition">Tailwind CSS</span>
             <span className="px-4 py-2 bg-fuchsia-500/20 backdrop-blur-sm border border-fuchsia-400/30 text-fuchsia-300 rounded-full text-sm font-inter hover:scale-105 transition">JavaScript</span>
+            <span className="px-4 py-2 bg-purple-500/20 backdrop-blur-sm border border-purple-400/30 text-purple-300 rounded-full text-sm font-inter hover:scale-105 transition">Python</span>
+            <span className="px-4 py-2 bg-pink-500/20 backdrop-blur-sm border border-pink-400/30 text-pink-300 rounded-full text-sm font-inter hover:scale-105 transition">Flask</span>
+            <span className="px-4 py-2 bg-fuchsia-500/20 backdrop-blur-sm border border-fuchsia-400/30 text-fuchsia-300 rounded-full text-sm font-inter hover:scale-105 transition">Node.js</span>
+            <span className="px-4 py-2 bg-purple-500/20 backdrop-blur-sm border border-purple-400/30 text-purple-300 rounded-full text-sm font-inter hover:scale-105 transition">MongoDB</span>
+            <span className="px-4 py-2 bg-pink-500/20 backdrop-blur-sm border border-pink-400/30 text-pink-300 rounded-full text-sm font-inter hover:scale-105 transition">Supabase</span>
+            <span className="px-4 py-2 bg-fuchsia-500/20 backdrop-blur-sm border border-fuchsia-400/30 text-fuchsia-300 rounded-full text-sm font-inter hover:scale-105 transition">AI Integration</span>
           </div>
 
           {/* Stats */}
