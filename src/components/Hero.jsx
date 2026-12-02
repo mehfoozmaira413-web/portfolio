@@ -54,7 +54,7 @@ const Hero = () => {
 
         <p className="text-base md:text-lg text-gray-200 max-w-2xl mx-auto mb-10 drop-shadow-md leading-relaxed">
           I build responsive web applications from UI to backend using React,
-          Python, Flask, Node.js, and modern databases—including AI-powered web
+          Python, Flask, Node.js, and modern databases; including AI-powered web
           experiences that turn ideas into working products.
         </p>
 
