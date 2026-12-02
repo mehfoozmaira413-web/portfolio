@@ -3,14 +3,18 @@ import { motion } from "framer-motion";
 
 function Skills() {
   const skills = [
-    { name: "HTML", icon: "🌐" },
-    { name: "CSS", icon: "🎨" },
+    { name: "HTML5", icon: "🌐" },
+    { name: "CSS3", icon: "🎨" },
     { name: "JavaScript", icon: "⚡" },
     { name: "React", icon: "⚛️" },
     { name: "Tailwind CSS", icon: "💨" },
+    { name: "Python", icon: "🐍" },
+    { name: "Flask", icon: "🌶️" },
+    { name: "Node.js", icon: "🟢" },
+    { name: "MongoDB", icon: "🍃" },
     { name: "Supabase", icon: "🗄️" },
-    { name: "Git", icon: "📦" },
-    { name: "GitHub", icon: "🐙" },
+    { name: "AI Integration", icon: "🤖" },
+    { name: "Git & GitHub", icon: "🐙" },
   ];
 
   return (
@@ -30,11 +34,11 @@ function Skills() {
 
           {skills.map((skill, index) => (
             <motion.div
-              key={index}
+              key={skill.name}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
               whileHover={{ scale: 1.08, y: -5 }}
               className="bg-white/5 backdrop-blur-xl border border-pink-400/20 rounded-2xl p-8 text-center 
               shadow-[0_0_20px_rgba(236,72,153,0.1)] hover:shadow-[0_0_30px_rgba(236,72,153,0.4)] 
